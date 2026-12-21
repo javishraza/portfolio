@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c35">
+  <meta name="description" content="Explore Manali and the Himalayas with Javish Tripz. Book cars, SUVs, tempo travellers and buses from Old Manali Snow Point.">
+  <title>Javish Tripz | Find Your Way to the Mountains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #183c35;
+      --forest-deep: #102b27;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --ink: #20332e;
+      --muted: #74817b;
+      --orange: #e99859;
+      --line: #e8e7df;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--forest-deep);
+      color: #e9eee9;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-align: center;
+      padding: 8px 18px;
+    }
+    .topbar span { color: #f0ad76; margin: 0 7px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 245, 239, .94);
+      border-bottom: 1px solid rgba(32, 51, 46, .08);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--forest);
+      border-radius: 50% 50% 50% 8px;
+      transform: rotate(-8deg);
+    }
+    .brand-mark svg { transform: rotate(8deg); }
+    .brand-name { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1; }
+    .brand-name small { display: block; color: var(--muted); font: 600 9px var(--sans); letter-spacing: .23em; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 600; }
+    .nav-links a:not(.nav-cta):hover { color: #b96c37; }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 20px;
+      transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover, .button:hover { background: #24564b; transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--forest); padding: 8px; }
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background: #314943 url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88") center 48% / cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 31, 28, .78) 0%, rgba(12, 35, 31, .48) 48%, rgba(13, 30, 28, .08) 100%),
+                  linear-gradient(0deg, rgba(12, 34, 30, .30), transparent 45%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; padding: 82px 0 106px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      color: #f5c69c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; height: 1px; width: 29px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font: 600 clamp(48px, 7vw, 82px)/1.04 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .hero h1 em { color: #f2b27d; font-weight: 500; }
+    .hero-copy { max-width: 485px; margin-bottom: 30px; color: rgba(255,255,255,.82); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+    .button-light { background: #f8f5ed; color: var(--forest); }
+    .button-light:hover { background: white; }
+    .button-outline { border: 1px solid rgba(255,255,255,.58); background: transparent; }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 36px; color: rgba(255,255,255,.8); font-size: 12px; }
+    .hero-note svg { color: #f2b27d; }
+
+    .quick-facts {
+      position: relative;
+      z-index: 2;
+      width: min(990px, calc(100% - 48px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: -42px auto 0;
+      padding: 22px 10px;
+      background: var(--paper);
+      border: 1px solid rgba(35, 58, 51, .08);
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(27, 47, 40, .1);
+    }
+    .fact { display: flex; align-items: center; justify-content: center; gap: 13px; padding: 7px 18px; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; color: #b96c37; background: #fbefe4; border-radius: 50%; }
+    .fact strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .fact span { color: var(--muted); font-size: 11px; }
+
+    section { padding: 100px 0; }
+    .section-heading { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .section-heading .eyebrow { color: #b96c37; margin-bottom: 13px; }
+    .section-heading h2 { margin-bottom: 12px; font: 600 clamp(34px, 4vw, 48px)/1.15 var(--serif); letter-spacing: -.025em; }
+    .section-heading p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .fleet { background: var(--paper); }
+    .vehicle-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .vehicle-card { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 12px; transition: transform .25s, box-shadow .25s; }
+    .vehicle-card:hover { transform: translateY(-5px); box-shadow: 0 16px 38px rgba(28, 49, 42, .1); }
+    .vehicle-image { height: 185px; overflow: hidden; background: #e5e8e3; }
+    .vehicle-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .vehicle-card:hover .vehicle-image img { transform: scale(1.05); }
+    .vehicle-info { padding: 19px 18px 20px; }
+    .vehicle-info h3 { margin-bottom: 7px; font: 600 20px var(--serif); }
+    .vehicle-info p { min-height: 36px; margin-bottom: 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .vehicle-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; }
+    .vehicle-bottom span { color: var(--muted); font-size: 11px; }
+    .vehicle-bottom a { color: #a95f32; font-size: 12px; font-weight: 700; }
+
+    .experience { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; }
+    .experience-image { position: relative; min-height: 440px; }
+    .experience-image img { width: 88%; height: 440px; object-fit: cover; border-radius: 12px; }
+    .image-caption {
+      position: absolute;
+      right: 0;
+      bottom: 28px;
+      width: 190px;
+      padding: 18px;
+      color: white;
+      background: var(--forest);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(12, 33, 28, .18);
+    }
+    .image-caption strong { display: block; font: 600 20px var(--serif); }
+    .image-caption span { display: block; margin-top: 5px; color: rgba(255,255,255,.72); font-size: 11px; }
+    .experience-copy .eyebrow { color: #b96c37; margin-bottom: 14px; }
+    .experience-copy h2 { margin-bottom: 16px; font: 600 clamp(34px, 4vw, 47px)/1.15 var(--serif); letter-spacing: -.025em; }
+    .experience-copy > p { margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 20px; margin-bottom: 28px; }
+    .benefit { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; }
+    .benefit svg { flex: 0 0 auto; color: #b96c37; }
+
+    .location { padding-top: 76px; background: #ebece5; }
+    .location-card { display: grid; grid-template-columns: .8fr 1.2fr; overflow: hidden; background: var(--paper); border-radius: 14px; box-shadow: 0 15px 40px rgba(31, 54, 46, .08); }
+    .location-info { padding: 42px; }
+    .location-info .eyebrow { color: #b96c37; margin-bottom: 12px; }
+    .location-info h2 { margin-bottom: 14px; font: 600 37px/1.15 var(--serif); }
+    .location-info > p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .address { display: flex; gap: 12px; margin: 24px 0; padding: 17px; background: #f5f4ed; border-radius: 9px; }
+    .address svg { flex: 0 0 auto; color: #b96c37; }
+    .address strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .address span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .map { min-height: 400px; background: #d7ded7; }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: 400px; border: 0; filter: saturate(.72); }
+
+    .contact-banner {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0;
+      color: white;
+      background: var(--forest);
+    }
+    .contact-banner::after { content: ""; position: absolute; width: 350px; height: 350px; right: 6%; top: -190px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.02); }
+    .contact-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact-content .eyebrow { color: #f2b27d; margin-bottom: 10px; }
+    .contact-content h2 { margin-bottom: 8px; font: 600 clamp(30px, 4vw, 42px)/1.18 var(--serif); }
+    .contact-content p { margin-bottom: 0; color: rgba(255,255,255,.72); font-size: 13px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { padding: 26px 0; color: rgba(255,255,255,.65); background: var(--forest-deep); font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner a { color: white; }
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+      .experience { gap: 42px; }
+      .experience-image, .experience-image img { min-height: 390px; height: 390px; }
+      .location-info { padding: 32px 26px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .topbar { font-size: 9px; letter-spacing: .08em; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; cursor: pointer; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 18px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links > a:not(.nav-cta) { padding: 13px 8px; }
+      .nav-cta { margin-top: 8px; }
+      .hero { min-height: 570px; background-position: 58% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(10, 31, 28, .8), rgba(12, 35, 31, .38)), linear-gradient(0deg, rgba(12, 34, 30, .25), transparent); }
+      .hero-content { padding: 72px 0 90px; }
+      .hero h1 { font-size: clamp(48px, 13vw, 68px); }
+      .hero-copy { font-size: 14px; }
+      .quick-facts { width: calc(100% - 36px); grid-template-columns: 1fr; margin-top: -35px; padding: 8px 15px; }
+      .fact { justify-content: flex-start; padding: 12px 6px; }
+      .fact + .fact { border-left: 0; border-top: 1px solid var(--line); }
+      section { padding: 72px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .vehicle-grid { gap: 12px; }
+      .vehicle-image { height: 135px; }
+      .vehicle-info { padding: 14px 12px; }
+      .vehicle-info h3 { font-size: 17px; }
+      .vehicle-info p { min-height: 54px; font-size: 11px; }
+      .vehicle-bottom span, .vehicle-bottom a { font-size: 10px; }
+      .experience { grid-template-columns: 1fr; gap: 34px; }
+      .experience-image, .experience-image img { min-height: 330px; height: 330px; }
+      .experience-image img { width: 92%; }
+      .image-caption { width: 165px; bottom: 18px; padding: 14px; }
+      .benefits { gap: 15px 10px; }
+      .benefit { font-size: 11px; }
+      .location { padding-top: 60px; }
+      .location-card { grid-template-columns: 1fr; }
+      .location-info { padding: 30px 22px; }
+      .location-info h2 { font-size: 32px; }
+      .map, .map iframe { min-height: 310px; }
+      .contact-content { align-items: flex-start; flex-direction: column; }
+      .contact-banner { padding: 58px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">YOUR MOUNTAIN JOURNEY STARTS HERE <span>✦</span> MANALI, HIMACHAL PRADESH</div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Javish Tripz home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="m3 18 6.1-9 3.2 4.3 2.4-3.1L21 18H3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m7.2 18 4.4-6.1 3.1 4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">Javish Tripz<small>MANALI • HIMACHAL</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links">
+        <a href="#fleet">Our Fleet</a>
+        <a href="#about">The Experience</a>
+        <a href="#location">Find Us</a>
+        <a class="nav-cta" href="tel:+917991441777">Call 79914 41777</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">Take the scenic route</div>
+          <h1>Find your way<br>to the <em>mountains.</em></h1>
+          <p class="hero-copy">From winding valley roads to snow-kissed peaks, let us take you there. Your Manali adventure begins with the right ride.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="https://wa.me/917991441777?text=Hi%20Javish%20Tripz%2C%20I%27d%20like%20to%20book%20a%20ride." target="_blank" rel="noopener noreferrer">
+              Plan your ride
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button button-outline" href="#fleet">Explore our fleet</a>
+          </div>
+          <div class="hero-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Based at Old Manali Snow Point
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-facts" aria-label="Javish Tripz highlights">
+      <div class="fact">
+        <span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 5 7h14l2 6v6h-3v-2H6v2H3v-6Z"/><path d="M5 13h14M7 16h.01M17 16h.01"/></svg></span>
+        <div><strong>Rides for every group</strong><span>From private cars to full-size buses</span></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><strong>Local mountain know-how</strong><span>Travel with people who know the roads</span></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><path d="m12 8 1.2 3.2L16 13l-3.2 1.2L12 17l-1.2-2.8L8 13l2.8-1.8L12 8Z"/></svg></span>
+        <div><strong>Your trip, your way</strong><span>Pick a ride that fits your plans</span></div>
+      </div>
+    </div>
+
+    <section class="fleet" id="fleet">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">The right ride for the road</div>
+          <h2>Choose your way up</h2>
+          <p>Travelling solo, with family, or with the whole crew? Find a comfortable ride for your mountain plans.</p>
+        </div>
+        <div class="vehicle-grid">
+          <article class="vehicle-card">
+            <div class="vehicle-image"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=82" alt="Comfortable car ready for a road trip" loading="lazy"></div>
+            <div class="vehicle-info"><h3>Cars</h3><p>Easy, comfortable rides for couples and small families.</p><div class="vehicle-bottom"><span>Solo & small groups</span><a href="https://wa.me/917991441777?text=Hi%2C%20I%27m%20interested%20in%20booking%20a%20car." target="_blank" rel="noopener noreferrer">Enquire →</a></div></div>
+          </article>
+          <article class="vehicle-card">
+            <div class="vehicle-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=82" alt="SUV suited to mountain roads" loading="lazy"></div>
+            <div class="vehicle-info"><h3> SUVs</h3><p>Extra space and comfort for scenic mountain drives.</p><div class="vehicle-bottom"><span>Families & friends</span><a href="https://wa.me/917991441777?text=Hi%2C%20I%27m%20interested%20in%20booking%20an%20SUV." target="_blank" rel="noopener noreferrer">Enquire →</a></div></div>
+          </article>
+          <article class="vehicle-card">
+            <div class="vehicle-image"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=82" alt="Passenger bus for group travel" loading="lazy"></div>
+            <div class="vehicle-info"><h3>Tempo Travellers</h3><p>Room for your group, your bags, and all the memories.</p><div class="vehicle-bottom"><span>Group adventures</span><a href="https://wa.me/917991441777?text=Hi%2C%20I%27m%20interested%20in%20booking%20a%20tempo%20traveller." target="_blank" rel="noopener noreferrer">Enquire →</a></div></div>
+          </article>
+          <article class="vehicle-card">
+            <div class="vehicle-image"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=82" alt="Bus for a large group journey" loading="lazy"></div>
+            <div class="vehicle-info"><h3>Buses</h3><p>Make the journey together with a ride for bigger groups.</p><div class="vehicle-bottom"><span>Large groups</span><a href="https://wa.me/917991441777?text=Hi%2C%20I%27m%20interested%20in%20booking%20a%20bus." target="_blank" rel="noopener noreferrer">Enquire →</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap experience">
+        <div class="experience-image">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=86" alt="Sunrise over a peaceful Himalayan valley" loading="lazy">
+          <div class="image-caption"><strong>Go a little further.</strong><span>The mountains are calling.</span></div>
+        </div>
+        <div class="experience-copy">
+          <div class="eyebrow">More than just a ride</div>
+          <h2>Make the journey part of the story.</h2>
+          <p>At Javish Tripz, getting there should feel just as special as the destination. Tell us what your trip looks like and we'll help you find a ride that feels right.</p>
+          <div class="benefits">
+            <div class="benefit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Options for every group</div>
+            <div class="benefit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Local Manali base</div>
+            <div class="benefit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Simple, direct booking</div>
+            <div class="benefit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Travel at your pace</div>
+          </div>
+          <a class="button" href="https://wa.me/917991441777?text=Hi%20Javish%20Tripz%2C%20please%20help%20me%20plan%20my%20Manali%20ride." target="_blank" rel="noopener noreferrer">Let's plan your trip <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="location" id="location">
+      <div class="wrap">
+        <div class="location-card">
+          <div class="location-info">
+            <div class="eyebrow">Come say hello</div>
+            <h2>Find us in Old Manali.</h2>
+            <p>Already in town? Drop by our base or call us and we'll help you get your Manali trip moving.</p>
+            <div class="address">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><strong>Javish Tripz</strong><span>Old Manali Snow Point<br>Manali, Himachal Pradesh, India</span></div>
+            </div>
+            <a class="button" href="https://www.google.com/maps/search/?api=1&query=Old+Manali+Snow+Point%2C+Manali" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="map">
+            <iframe title="Map showing Old Manali Snow Point" src="https://maps.google.com/maps?q=Old%20Manali%20Snow%20Point%2C%20Manali&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-banner" id="contact">
+      <div class="wrap contact-content">
+        <div>
+          <div class="eyebrow">Let's get you there</div>
+          <h2>Your mountains are waiting.</h2>
+          <p>Call or WhatsApp us to find the right ride for your trip.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button button-light" href="tel:+917991441777">Call 79914 41777</a>
+          <a class="button button-outline" href="https://wa.me/917991441777?text=Hi%20Javish%20Tripz%2C%20I%27d%20like%20to%20plan%20a%20ride." target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Javish Tripz · Old Manali, Himachal Pradesh</span>
+      <div class="footer-links"><a href="#fleet">Our fleet</a><a href="#location">Find us</a><a href="tel:+917991441777">79914 41777</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
